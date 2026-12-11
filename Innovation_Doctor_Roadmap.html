@@ -204,6 +204,10 @@ header{position:fixed;inset:0 0 auto;background:transparent;border:0;pointer-eve
 .brand-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;line-height:1.25}
 .brand-links a{text-underline-offset:3px}
 @media(max-width:370px){.brand{font-size:1.07rem}.bar .browse-top{padding-inline:8px}}
+.intro-tagline{margin:.6rem 0 0;font-weight:600}
+.library-links li{padding:14px 0 16px}
+.library-links a{padding:0}
+.library-links .resource-description{margin:.4rem 0 0;font-size:.94rem;line-height:1.5;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -255,7 +259,8 @@ header{position:fixed;inset:0 0 auto;background:transparent;border:0;pointer-eve
       <div class="intro-copy">
         <p class="byline">Andrew Maxwell · Innovation Doctor</p>
         <h1 id="intro-title">How can we get better at <em>innovation?</em></h1>
-        <p class="lead">Andrew is a professor at York University’s Lassonde School of Engineering. He studies how people and organizations turn new ideas into things people use.</p>
+        <p class="intro-tagline">Rethinking innovation. Improving practice. Creating impact.</p>
+        <p class="lead">Andrew Maxwell is Professor of Technology Entrepreneurship at York University’s Lassonde School of Engineering. He studies how people and organizations turn new ideas into things people use.</p>
         <a class="action" href="#roadmap">Follow the trail</a>
       </div>
     </div>
@@ -276,7 +281,8 @@ header{position:fixed;inset:0 0 auto;background:transparent;border:0;pointer-eve
       <h2 id="question-text" tabindex="-1"></h2>
       <form id="lesson" hidden>
   <fieldset><legend>Choose a case</legend>
-    <p>Someone has seen your prototype. What would it take for them to try it in their own work?</p>
+    <p id="barrier-prompt"></p>
+    <p>Start with an example. Someone has seen your prototype. What would it take for them to try it in their own work?</p>
     <label><input type="radio" name="scenario" value="pilot" required> A team likes the demo but hasn’t booked a pilot.</label>
     <label><input type="radio" name="scenario" value="use"> A pilot worked, but the team went back to its old routine.</label>
     <label>What do you predict is holding them back?<textarea name="prediction" required rows="2"></textarea></label>
@@ -313,15 +319,33 @@ header{position:fixed;inset:0 0 auto;background:transparent;border:0;pointer-eve
       <details><summary>Where can I find Andrew’s writing on AI and education?</summary><p>Start with <a href="https://innovationdoctor.substack.com/p/when-thinking-becomes-improvable">When Thinking Becomes Improvable</a>, then explore related pieces in the newsletter archive.</p></details>
       <h3>Writings and newsletters</h3>
       <ul class="library-links">
-        <li><a href="https://innovationdoctor.substack.com/archive" target="_blank" rel="noopener">All Innovation Doctor posts</a></li>
-        <li><a href="https://innovationdoctor.substack.com/" target="_blank" rel="noopener">Innovation Doctor newsletter and signup</a></li>
-        <li><a href="https://innovationdoctor.substack.com/p/i-thought-i-was-studying-innovation">I Thought I Was Studying Innovation</a></li>
-        <li><a href="https://innovationdoctor.substack.com/p/the-universitys-innovators-dilemma">The University’s Innovator’s Dilemma</a></li>
+        <li>
+          <a href="https://innovationdoctor.substack.com/archive" target="_blank" rel="noopener">Browse the Innovation Doctor archive</a>
+          <p class="resource-description">Find past essays on innovation, entrepreneurship, research policy, and learning in the age of AI.</p>
+        </li>
+        <li>
+          <a href="https://innovationdoctor.substack.com/" target="_blank" rel="noopener">Subscribe to Innovation Doctor</a>
+          <p class="resource-description">Get Andrew’s new essays and reflections on innovation and entrepreneurship by email.</p>
+        </li>
+        <li>
+          <a href="https://innovationdoctor.substack.com/p/i-thought-i-was-studying-innovation">I Thought I Was Studying Innovation.</a>
+          <p class="resource-description">Andrew reflects on how studying innovation led him to focus on the judgement people use to frame problems, weigh evidence, and make decisions under uncertainty.</p>
+        </li>
+        <li>
+          <a href="https://innovationdoctor.substack.com/p/the-universitys-innovators-dilemma">The University’s Innovator’s Dilemma</a>
+          <p class="resource-description">How universities can use their trust, scale, and expertise to adopt promising AI-enabled approaches to learning.</p>
+        </li>
       </ul>
       <h3>Tools and field guides</h3>
       <ul class="library-links">
-        <li><a href="https://zippy-belekoy-19d5f2.netlify.app/" target="_blank" rel="noopener">Innovation Cartography</a></li>
-        <li><a href="https://innovation-doctor-gpt-toolkit.andrew-maxwell.chatgpt.site/#directory" target="_blank" rel="noopener">AI Agent Directory</a></li>
+        <li>
+          <a href="https://zippy-belekoy-19d5f2.netlify.app/" target="_blank" rel="noopener">Innovation Cartography</a>
+          <p class="resource-description">Use the public field guide to find your place in the innovation journey, identify what you still need to learn, and choose a next experiment.</p>
+        </li>
+        <li>
+          <a href="https://innovation-doctor-gpt-toolkit.andrew-maxwell.chatgpt.site/#directory" target="_blank" rel="noopener">Innovation Doctor AI Agent Directory</a>
+          <p class="resource-description">Search or browse curated AI tools for tasks such as framing problems, assessing adoption readiness, and preparing your next experiment.</p>
+        </li>
       </ul>
     </section>
     <footer>Innovation Doctor · Homepage prototype</footer>
@@ -347,8 +371,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const roadLength = road.getTotalLength();
 ink.style.strokeDasharray = roadLength;
 const routes = {
-  journey: {name:'Journey Navigator', question:'What are you trying to achieve?'},
-  barrier: {name:'Barrier diagnostic', question:'What are you trying to accomplish, and where are you getting stuck?'}
+  journey: {name:'Journey Navigator', question:'What are you trying to achieve in your innovation journey?'},
+  barrier: {name:'Barrier diagnostic', question:'What are you trying to accomplish, and what seems to be preventing progress?'}
 };
 let frameQueued = false;
 
@@ -453,7 +477,10 @@ choiceLinks.forEach(link => link.addEventListener('click', event => {
   const adoption = link.dataset.route === 'barrier';
   lesson.hidden = !adoption;
   heading.textContent = adoption ? 'Why is nobody adopting my technology?' : route.question;
-  if (adoption) showStep(lessonStep);
+  if (adoption) {
+    document.querySelector('#barrier-prompt').textContent = route.question;
+    showStep(lessonStep);
+  }
   question.hidden = false;
   stage.dataset.choice = link.dataset.route;
   choiceLinks.forEach(choice => choice.setAttribute('aria-current', String(choice === link)));
