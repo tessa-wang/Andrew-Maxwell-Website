@@ -200,28 +200,22 @@ header{position:fixed;inset:0 0 auto;background:transparent;border:0;pointer-eve
 [data-map="field"] .sign{box-shadow:none}
 @media(max-width:680px){.margin-note{left:4%;width:28vw;top:52%}.margin-note:nth-child(2){right:4%;top:49%}.margin-note:nth-child(3){top:54%}}
 @media(prefers-reduced-motion:reduce){[data-map="field"] .margin-notes{position:relative;display:flex;order:2;inset:auto;justify-content:space-around;gap:10px}.stage .margin-note:nth-child(n){position:static;visibility:visible;opacity:1;transform:none;width:30%;transition:none}}
+.brand-block{display:grid;gap:5px;justify-items:start}
+.brand-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;line-height:1.25}
+.brand-links a{text-underline-offset:3px}
+@media(max-width:370px){.brand{font-size:1.07rem}.bar .browse-top{padding-inline:8px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="header">
   <div class="bar">
-    <a class="brand" href="#main">Innovation Doctor</a>
-    <div class="controls">
-      <div class="control">
-        <span class="control-label" aria-hidden="true">Map</span>
-        <div class="styles" role="group" aria-label="Map style">
-          <button type="button" data-style="field" aria-pressed="true">Field guide</button>
-          <button type="button" data-style="chart" aria-pressed="false">Minimal map</button>
-        </div>
-      </div>
-      <div class="control">
-        <span class="control-label" aria-hidden="true">Motion</span>
-        <div class="styles" role="group" aria-label="Parallax treatment">
-          <button type="button" data-motion-style="subtle" aria-pressed="true">Subtle intro</button>
-          <button type="button" data-motion-style="immersive" aria-pressed="false">Immersive</button>
-        </div>
-      </div>
+    <div class="brand-block">
+      <a class="brand" href="#main">Innovation Doctor</a>
+      <nav class="brand-links" aria-label="Andrew Maxwell’s profiles">
+        <a href="https://ca.linkedin.com/in/andrewlmaxwell">LinkedIn</a>
+        <a href="https://innovationdoctor.substack.com/">Substack</a>
+      </nav>
     </div>
     <a href="#resources" class="browse-top">Browse resources</a>
   </div>
@@ -343,9 +337,7 @@ const road = document.querySelector('#main-road');
 const ink = document.querySelector('#ink');
 const marker = document.querySelector('#marker');
 const fork = document.querySelector('#fork');
-const styleButtons = document.querySelectorAll('[data-style]');
 const choiceLinks = document.querySelectorAll('[data-route]');
-const motionButtons = document.querySelectorAll('[data-motion-style]');
 const signs = [...fork.querySelectorAll('[data-reveal-at]')].map(element => ({
   element,
   threshold: Number(element.dataset.revealAt)
@@ -407,15 +399,6 @@ function scrollToFork(event) {
   renderRoadmap();
   choiceLinks[0].focus({preventScroll:true});
 }
-function bindComparison(buttons, onSelect) {
-  buttons.forEach(button => button.addEventListener('click', () => {
-    onSelect(button);
-    buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    renderRoadmap();
-  }));
-}
-bindComparison(styleButtons, button => { root.dataset.map = button.dataset.style; });
-bindComparison(motionButtons, button => { root.dataset.motion = button.dataset.motionStyle; });
 
 const lesson = document.querySelector('#lesson');
 const steps = [...lesson.querySelectorAll('fieldset')];
